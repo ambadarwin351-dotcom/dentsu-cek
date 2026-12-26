@@ -12,7 +12,7 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const APP_VERSION = 'V20.10.2';
+  const APP_VERSION = 'V20.10.3';
 
   /* ===================== Configuration ===================== */
   // « Watch a video (+50) » : lien de la vidéo bonus, récompense à la fin de la lecture.
@@ -1725,7 +1725,8 @@
     const crew = [
       { icon: 'shield', name: t('contrib.varnoxRole'), desc: t('contrib.varnoxDesc') },
       { icon: 'heart', name: t('contrib.trashRole'), desc: t('contrib.trashDesc') },
-      { icon: 'headset', name: t('contrib.jamesRole'), desc: t('contrib.jamesDesc') }
+      { icon: 'headset', name: t('contrib.jamesRole'), desc: t('contrib.jamesDesc') },
+      { icon: 'crown', name: t('contrib.slayerRole'), desc: t('contrib.slayerDesc') }
     ];
     let crewHtml = '';
     crew.forEach((m) => {
