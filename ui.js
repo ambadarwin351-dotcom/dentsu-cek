@@ -12,7 +12,7 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const APP_VERSION = 'V20.10.10';
+  const APP_VERSION = 'V20.10.11';
 
   /* ===================== Configuration ===================== */
   // « Watch a video (+50) » : lien de la vidéo bonus, récompense à la fin de la lecture.
@@ -824,7 +824,7 @@
     if (btnCheck) btnCheck.hidden = isBan;
     if (btnChk) { btnChk.classList.toggle('is-on', !isBan); btnChk.setAttribute('aria-selected', String(!isBan)); }
     if (btnBan) { btnBan.classList.toggle('is-on', isBan); btnBan.setAttribute('aria-selected', String(isBan)); }
-    // V20.10.10 : la grande icône WhatsApp passe au rouge en mode Ban (verte en Check)
+    // V20.10.11 : la grande icône WhatsApp passe au rouge en mode Ban (verte en Check)
     document.body.classList.toggle('ban-mode', isBan);
     paintBanReady();
   }
@@ -870,7 +870,7 @@
     if (m) m.hidden = true;
     // Le bouton Login n'apparaît en haut à droite que sur la page Setting.
     document.body.classList.toggle('tab-settings', name === 'settings');
-    document.body.classList.toggle('tab-home', name === 'home');
+    document.body.classList.toggle('is-home', name === 'home');
     // Dans Paramètres, la barre du haut affiche « Paramètres » à la place de « dentsu_cek ».
     const brandEl = $('brand'); const brandTitle = $('brandPageTitle');
     if (brandEl) brandEl.hidden = name === 'settings';

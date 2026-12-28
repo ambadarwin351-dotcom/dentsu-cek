@@ -1,4 +1,4 @@
-const CACHE = 'dentsu-cek-V20.10.10';
+const CACHE = 'dentsu-cek-V20.10.11';
 const ASSETS = [
   './',
   './index.html',
@@ -68,6 +68,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.endsWith('.mp4')) return; // vidéo : réseau direct + range, jamais en cache SW
 
   e.respondWith(
     (async () => {
@@ -76,18 +77,21 @@ self.addEventListener('fetch', (e) => {
 
       if (hit) {
         // Rafraîchit en arrière-plan pour que la PROCHAINE ouverture ait la dernière version.
-        fetch(req)
-          .then((res) => {
-            if (res && res.ok) return cache.put(req, res.clone());
-            return undefined;
-          })
-          .catch(() => {});
+        // Vidéo exclue du cache (requêtes Range) : on la sert toujours depuis le réseau.
+        if (!url.pathname.endsWith('.mp4')) {
+          fetch(req)
+            .then((res) => {
+              if (res && res.ok) return cache.put(req, res.clone());
+              return undefined;
+            })
+            .catch(() => {});
+        }
         return hit;
       }
 
       try {
         const res = await fetch(req);
-        if (res && res.ok) {
+        if (res && res.ok && !url.pathname.endsWith('.mp4')) {
           const copy = res.clone();
           cache.put(req, copy).catch(() => {});
         }

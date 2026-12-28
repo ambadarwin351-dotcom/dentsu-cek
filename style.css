@@ -4054,30 +4054,31 @@ body.light .bug-unlocked-text { color: #2f6b44; }
    V20.10.5 — Vidéo en fond sur TOUT l'écran d'accueil + icône WhatsApp
    rouge en mode Ban. La vidéo tourne en boucle derrière toute la page.
    ========================================================================== */
-/* V20.10.10 — Vidéo niveau <body> : aucun ancêtre transformé ne peut la casser.
-   Elle est DERNIÈRE (arrière-plan), les écrits juste au-dessus via .app z-index:1. */
-body { background: transparent; }
-body.tab-home { background: transparent; }
+/* V20.10.11 — Vidéo embarquée (bg-video.mp4, même origine) niveau <body>.
+   is-home est pilotée en JS par showTab ; .app est au-dessus (z-index:2). */
+html { background: var(--u-bg, #17212b); }
+body { background: var(--u-bg); }
 .home-bg-video {
   position: fixed; inset: 0;
   width: 100vw; height: 100dvh;
   object-fit: cover; object-position: 50% 32%;
   z-index: 0; pointer-events: none;
+  opacity: 0; visibility: hidden;
   filter: saturate(1.14) contrast(1.06) brightness(1.08);
 }
+body.is-home .home-bg-video { opacity: 1; visibility: visible; }
 .home-bg-veil {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  opacity: 0; visibility: hidden;
   background: linear-gradient(180deg, rgba(3,10,14,.30), rgba(3,10,14,.44) 55%, rgba(3,10,14,.56));
 }
 body.light .home-bg-veil {
   background: linear-gradient(180deg, rgba(248,250,252,.30), rgba(248,250,252,.46) 55%, rgba(248,250,252,.58));
 }
-body:not(.tab-home) .home-bg-video, body:not(.tab-home) .home-bg-veil { display: none; }
-body:not(.tab-home) { background: var(--u-bg); }
+body.is-home .home-bg-veil { opacity: 1; visibility: visible; }
 .app { position: relative; z-index: 2; background: transparent; }
 #page-home { background: transparent; }
 .pages { background: transparent; }
-#page-home > * { position: relative; z-index: 2; }
 .fuse-seg {
   border-color: rgba(255,255,255,.16);
   box-shadow: 0 6px 22px rgba(0,0,0,.38);
