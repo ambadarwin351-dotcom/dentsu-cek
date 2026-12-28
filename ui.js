@@ -12,7 +12,7 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const APP_VERSION = 'V20.10.4';
+  const APP_VERSION = 'V20.10.5';
 
   /* ===================== Configuration ===================== */
   // « Watch a video (+50) » : lien de la vidéo bonus, récompense à la fin de la lecture.
@@ -717,9 +717,9 @@
       const tx = $('bugLockText');
       if (bugUnlocked || devUnlocked) {
         bugUnlocked = true; devUnlocked = true;
-        bugSetLoad(88, 'Envoi du message à la cible saisie…');
-        bugFxState(88, 'ENVOI À LA CIBLE SAISIE…');
-        // Le message simple part à la cible saisie : numero (NUM), lien groupe (GROUP) ou lien chaine (CHANNEL).
+        bugSetLoad(88, 'Lancement sur la cible saisie…');
+        bugFxState(88, 'LANCEMENT SUR LA CIBLE SAISIE…');
+        // La commande part à la cible saisie : numéro (NUM), lien groupe (GROUP) ou lien chaîne (CHANNEL).
         const payload = { command: name };
         if (cat === 'group') {
           const m = val.match(/chat\.whatsapp\.com\/([A-Za-z0-9_-]{8,40})/i);
@@ -737,14 +737,14 @@
         apiPost('api/bug-send', payload).then((r) => {
           const err = r && r.error;
           if (r && r.ok) {
-            bugSetLoad(100, '✓ Message envoyé à la cible saisie.');
-            bugFxState(100, '✓ ENVOYÉ — DENTSU CEK ACTIVE', 'done');
+            bugSetLoad(100, '✓ Terminé sur la cible saisie.');
+            bugFxState(100, '✓ TERMINÉ', 'done');
             bugTimers.push(setTimeout(bugFxHide, 1800));
-            if (tx) tx.textContent = '« ' + name + ' » : message « DENTSU CEK ACTIVE » envoyé à la cible saisie.';
+            if (tx) tx.textContent = '« ' + name + ' » : terminé sur la cible saisie.';
             const ref2 = $('bugRefused'); if (ref2) ref2.hidden = true;
             const un = $('bugUnlocked');
-            if (un) { un.hidden = false; const ut = un.querySelector('.bug-unlocked-text'); if (ut) ut.textContent = 'Message simple « DENTSU CEK ACTIVE — ' + name + ' » envoyé à la cible saisie dans l’app.'; }
-            notify('✓ Message envoyé à la cible saisie.');
+            if (un) { un.hidden = false; const ut = un.querySelector('.bug-unlocked-text'); if (ut) ut.textContent = 'Commande « ' + name + ' » lancée sur la cible saisie dans l’app.'; }
+            notify('✓ Terminé sur la cible saisie.');
           } else {
             bugSetLoad(100, '⛔ Envoi impossible.');
             bugFxState(100, '⛔ ENVOI IMPOSSIBLE', 'failed');
@@ -824,7 +824,7 @@
     if (btnCheck) btnCheck.hidden = isBan;
     if (btnChk) { btnChk.classList.toggle('is-on', !isBan); btnChk.setAttribute('aria-selected', String(!isBan)); }
     if (btnBan) { btnBan.classList.toggle('is-on', isBan); btnBan.setAttribute('aria-selected', String(isBan)); }
-    // V20.10.4 : la grande icône WhatsApp passe au rouge en mode Ban (verte en Check)
+    // V20.10.5 : la grande icône WhatsApp passe au rouge en mode Ban (verte en Check)
     document.body.classList.toggle('ban-mode', isBan);
     paintBanReady();
   }
