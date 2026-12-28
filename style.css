@@ -4224,3 +4224,33 @@ body.is-pair .pair-bg-veil {
     linear-gradient(180deg, rgba(2,6,10,.42), rgba(2,6,10,.38) 45%, rgba(2,6,10,.55)),
     radial-gradient(120% 90% at 50% 40%, transparent 30%, rgba(2,6,10,.3) 100%);
 }
+
+/* V20.10.19 (sans changement de version) — Paramètres : coins RONDS.
+   Avant : un ancien réglage mettait les groupes à bordures carrées (0)
+   et collés aux bords. Maintenant : coins très arrondis, petite marge,
+   séparateurs alignés sur le texte, titres de section sans bandeau dur. */
+body:not(.light) #page-settings { padding: 0 14px 6px; }
+body:not(.light) #page-settings .set-group,
+body:not(.light) #page-settings .set-group:hover {
+  background: #1e2c3a;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 26px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.28);
+  overflow: hidden;
+  margin: 0 0 4px;
+}
+body:not(.light) #page-settings .set-sec {
+  margin: 18px 6px 8px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+body:not(.light) #page-settings .set-sec:first-of-type { margin-top: 10px; padding-top: 0; }
+body:not(.light) #page-settings .set-row,
+body:not(.light) #page-settings .set-row.qbtn { border-radius: 0; }
+body:not(.light) #page-settings .set-row:first-child { border-top-left-radius: 26px; border-top-right-radius: 26px; }
+body:not(.light) #page-settings .set-row:last-child { border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; }
+/* Même arrondi en mode clair */
+body.light #page-settings .set-group { border-radius: 26px; overflow: hidden; }
+body.light #page-settings .set-row:first-child { border-top-left-radius: 26px; border-top-right-radius: 26px; }
+body.light #page-settings .set-row:last-child { border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; }
