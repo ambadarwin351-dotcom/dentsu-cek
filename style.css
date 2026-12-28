@@ -4055,23 +4055,25 @@ body.light .bug-unlocked-text { color: #2f6b44; }
    rouge en mode Ban. La vidéo tourne en boucle derrière toute la page.
    ========================================================================== */
 #page-home { position: relative; }
+#page-home { isolation: isolate; }
 .home-bg-video {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
-  /* Forme large originale : toute la vidéo visible, ni coupée ni étirée */
-  object-fit: contain; object-position: 50% 42%;
-  z-index: -1; pointer-events: none;
+  /* Vidéo en ARRIÈRE-plan : elle couvre tout l'écran d'accueil */
+  object-fit: cover; object-position: 50% 35%;
+  z-index: 0; pointer-events: none;
   filter: saturate(1.14) contrast(1.06) brightness(1.08);
 }
-/* Voile léger sur tout l'écran pour que les textes restent lisibles */
+/* Voile léger entre la vidéo et les écrits, pour garder les textes lisibles */
 #page-home::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(3,10,14,.34), rgba(3,10,14,.50) 55%, rgba(3,10,14,.62));
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(3,10,14,.30), rgba(3,10,14,.46) 55%, rgba(3,10,14,.58));
 }
 body.light #page-home::before {
-  background: linear-gradient(180deg, rgba(248,250,252,.34), rgba(248,250,252,.52) 55%, rgba(248,250,252,.64));
+  background: linear-gradient(180deg, rgba(248,250,252,.30), rgba(248,250,252,.48) 55%, rgba(248,250,252,.60));
 }
-#page-home > * { position: relative; z-index: 1; }
+/* Tous les écrits et boutons JUSTE au-dessus de la vidéo */
+#page-home > * { position: relative; z-index: 2; }
 .fuse-seg {
   border-color: rgba(255,255,255,.16);
   box-shadow: 0 6px 22px rgba(0,0,0,.38);
