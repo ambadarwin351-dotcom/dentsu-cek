@@ -4049,3 +4049,48 @@ body.light .bug-unlocked-text { color: #2f6b44; }
 @keyframes bug-fx-pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
 @keyframes bug-fx-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 @media (prefers-reduced-motion: reduce){.bug-fx-scan,.bug-fx-card::after{animation:none}.bug-fx.glitching .bug-fx-card{animation:none}}
+
+/* ==========================================================================
+   V20.10.4 — Vidéo de fond sur CHECK BAN / BAN WHATSAPP + icône WhatsApp
+   rouge en mode Ban. La vidéo tourne en boucle derrière les 2 boutons.
+   ========================================================================== */
+.fuse-seg {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255,255,255,.16);
+  box-shadow: 0 6px 22px rgba(0,0,0,.38);
+}
+.fuse-bg-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;
+  z-index: 0; pointer-events: none;
+  filter: saturate(1.12) contrast(1.05) brightness(1.06);
+}
+/* Voile léger pour que les textes restent lisibles sur la vidéo */
+.fuse-seg::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(3,10,14,.20), rgba(3,10,14,.34));
+}
+.fuse-seg-btn { position: relative; z-index: 2; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+/* CHECK BAN actif : vert (inchangé) */
+.fuse-seg-btn.fuse-check.is-on {
+  background: linear-gradient(180deg, rgba(45,212,191,.92), rgba(13,148,136,.92));
+  color: #04120f; text-shadow: none;
+  box-shadow: 0 4px 14px rgba(45,212,191,.45);
+}
+/* BAN WHATSAPP actif : rouge */
+.fuse-seg-btn.fuse-ban.is-on {
+  background: linear-gradient(180deg, rgba(244,63,94,.94), rgba(190,18,60,.94));
+  color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.35);
+  box-shadow: 0 4px 16px rgba(244,63,94,.5);
+}
+body.light .fuse-seg-btn.fuse-ban.is-on { color: #fff; }
+
+/* Grande icône WhatsApp : verte en mode Check, rouge en mode Ban (même modèle) */
+body.ban-mode .hero img {
+  filter: drop-shadow(0 10px 26px rgba(225,29,72,.42)) drop-shadow(0 0 1px rgba(225,29,72,.55)) hue-rotate(-118deg) saturate(1.6);
+}
+body:not(.ban-mode) .hero img {
+  filter: drop-shadow(0 10px 26px rgba(37,211,102,.38)) drop-shadow(0 0 1px rgba(37,211,102,.5));
+}
