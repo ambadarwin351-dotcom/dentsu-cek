@@ -1,4 +1,4 @@
-const CACHE = 'dentsu-cek-V20.10.8';
+const CACHE = 'dentsu-cek-V20.10.9';
 const ASSETS = [
   './',
   './index.html',
