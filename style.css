@@ -4205,3 +4205,22 @@ body.is-pair #page-pair .phone-row {
 }
 body.is-pair #page-pair .phone-row .number { color: #ffffff; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
 body.is-pair #page-pair .phone-row .plus { color: #ffffff; font-weight: 700; }
+
+/* V20.10.19 — Bouton Pair lisible sur la vidéo : vert clair, texte noir gras.
+   La carte Pair est plus transparente pour laisser voir la vidéo derrière. */
+body.is-pair #page-pair .pair-card { background: rgba(4,10,16,.55) !important; }
+body.is-pair #page-pair .pair-btn,
+body.is-pair #page-pair #pairGo {
+  background: linear-gradient(135deg, #3ce07c, #1fb457) !important;
+  color: #04240f !important;
+  font-size: 16px; font-weight: 800; letter-spacing: .5px;
+  text-shadow: none !important;
+  box-shadow: 0 6px 0 #0e7a39, 0 10px 24px rgba(0,0,0,.5) !important;
+  opacity: 1 !important;
+}
+body.is-pair #page-pair #pairGo span { color: #04240f !important; text-shadow: none !important; }
+body.is-pair .pair-bg-veil {
+  background:
+    linear-gradient(180deg, rgba(2,6,10,.42), rgba(2,6,10,.38) 45%, rgba(2,6,10,.55)),
+    radial-gradient(120% 90% at 50% 40%, transparent 30%, rgba(2,6,10,.3) 100%);
+}
