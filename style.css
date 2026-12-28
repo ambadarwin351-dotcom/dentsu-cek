@@ -4054,24 +4054,29 @@ body.light .bug-unlocked-text { color: #2f6b44; }
    V20.10.5 — Vidéo en fond sur TOUT l'écran d'accueil + icône WhatsApp
    rouge en mode Ban. La vidéo tourne en boucle derrière toute la page.
    ========================================================================== */
-#page-home { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; }
-/* Vidéo FIXE plein écran, toujours derrière tout le contenu */
+/* V20.10.10 — Vidéo niveau <body> : aucun ancêtre transformé ne peut la casser.
+   Elle est DERNIÈRE (arrière-plan), les écrits juste au-dessus via .app z-index:1. */
+body { background: transparent; }
+body.tab-home { background: transparent; }
 .home-bg-video {
   position: fixed; inset: 0;
-  width: 100%; height: 100%;
+  width: 100vw; height: 100dvh;
   object-fit: cover; object-position: 50% 32%;
-  z-index: -1; pointer-events: none;
+  z-index: 0; pointer-events: none;
   filter: saturate(1.14) contrast(1.06) brightness(1.08);
 }
-/* Voile léger entre la vidéo et les écrits, pour garder les textes lisibles */
-#page-home::before {
-  content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(3,10,14,.30), rgba(3,10,14,.46) 55%, rgba(3,10,14,.58));
+.home-bg-veil {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(3,10,14,.30), rgba(3,10,14,.44) 55%, rgba(3,10,14,.56));
 }
-body.light #page-home::before {
-  background: linear-gradient(180deg, rgba(248,250,252,.30), rgba(248,250,252,.48) 55%, rgba(248,250,252,.60));
+body.light .home-bg-veil {
+  background: linear-gradient(180deg, rgba(248,250,252,.30), rgba(248,250,252,.46) 55%, rgba(248,250,252,.58));
 }
-/* Tous les écrits et boutons JUSTE au-dessus de la vidéo */
+body:not(.tab-home) .home-bg-video, body:not(.tab-home) .home-bg-veil { display: none; }
+body:not(.tab-home) { background: var(--u-bg); }
+.app { position: relative; z-index: 2; background: transparent; }
+#page-home { background: transparent; }
+.pages { background: transparent; }
 #page-home > * { position: relative; z-index: 2; }
 .fuse-seg {
   border-color: rgba(255,255,255,.16);
