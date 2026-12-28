@@ -4254,3 +4254,39 @@ body:not(.light) #page-settings .set-row:last-child { border-bottom-left-radius:
 body.light #page-settings .set-group { border-radius: 26px; overflow: hidden; }
 body.light #page-settings .set-row:first-child { border-top-left-radius: 26px; border-top-right-radius: 26px; }
 body.light #page-settings .set-row:last-child { border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; }
+
+/* V20.10.20 — Paramètres : coins ronds PARTOUT (groupes, première/dernière
+   ligne, titres de section sans bandeaux pleins bords), sans toucher
+   au reste. !important pour écraser les anciennes règles "0 / plein bord". */
+body:not(.light) #page-settings { padding: 0 14px 6px !important; }
+body:not(.light) #page-settings .set-sec,
+body.light #page-settings .set-sec {
+  margin: 18px 6px 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 18px !important;
+}
+body:not(.light) #page-settings .set-sec:first-of-type { margin-top: 10px !important; padding-top: 0 !important; }
+body:not(.light) #page-settings .set-group,
+body.light #page-settings .set-group,
+body:not(.light) #page-settings .set-group:hover {
+  border-radius: 26px !important;
+  border: 1px solid rgba(255,255,255,.09) !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.28) !important;
+  overflow: hidden !important;
+  margin: 0 0 4px !important;
+  background-clip: padding-box !important;
+}
+body:not(.light) #page-settings .set-group { background: #1e2c3a !important; }
+body.light #page-settings .set-group { border-color: rgba(15,23,42,.08) !important; }
+body:not(.light) #page-settings .set-row,
+body:not(.light) #page-settings .set-row.qbtn,
+body.light #page-settings .set-row,
+body.light #page-settings .set-row.qbtn { border-radius: 0 !important; }
+body:not(.light) #page-settings .set-row:first-child,
+body.light #page-settings .set-row:first-child { border-top-left-radius: 26px !important; border-top-right-radius: 26px !important; }
+body:not(.light) #page-settings .set-row:last-child,
+body.light #page-settings .set-row:last-child { border-bottom-left-radius: 26px !important; border-bottom-right-radius: 26px !important; }
+body:not(.light) #page-settings .set-row + .set-row::before,
+body.light #page-settings .set-row + .set-row::before { left: 68px !important; right: 18px !important; }
+body:not(.light) #page-settings .set-foot { background: transparent !important; padding: 10px 6px 0 !important; }
