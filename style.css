@@ -4154,3 +4154,54 @@ body:not(.ban-mode) .hero img {
   filter: drop-shadow(0 10px 26px rgba(37,211,102,.38)) drop-shadow(0 0 1px rgba(37,211,102,.5));
 }
 
+
+/* ==========================================================================
+   V20.10.18 — Vidéo en fond de l'onglet Pair Bot (pair-video.mp4 embarquée,
+   même origine, en boucle), cachée hors onglet Pair. Voile foncé + fonds
+   sombres derrière le titre, la carte et les champs : écrits lisibles.
+   ========================================================================== */
+.pair-bg-video {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100dvh;
+  object-fit: cover; object-position: 50% 32%;
+  z-index: 0; pointer-events: none;
+  opacity: 0; visibility: hidden;
+  filter: saturate(1.14) contrast(1.06) brightness(1.08);
+}
+.pair-bg-veil {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  opacity: 0; visibility: hidden;
+  background:
+    linear-gradient(180deg, rgba(2,6,10,.66), rgba(2,6,10,.64) 45%, rgba(2,6,10,.72)),
+    radial-gradient(120% 90% at 50% 40%, transparent 30%, rgba(2,6,10,.38) 100%);
+}
+body.light .pair-bg-veil {
+  background: linear-gradient(180deg, rgba(248,250,252,.66), rgba(248,250,252,.68) 55%, rgba(248,250,252,.74));
+}
+body.is-pair .pair-bg-video, body.is-pair .pair-bg-veil { opacity: 1; visibility: visible; }
+body.is-pair:not(.light) .app,
+body.is-pair:not(.light) .pages,
+body.is-pair:not(.light) { background: transparent !important; }
+body.is-pair #page-pair .pg-title {
+  color: #ffffff; font-weight: 800;
+  background: rgba(4,10,16,.66); border-radius: 14px; padding: 8px 14px; width: fit-content;
+  text-shadow: 0 1px 6px rgba(0,0,0,.8);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}
+body.is-pair #page-pair .pair-card {
+  background: rgba(4,10,16,.72) !important;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 10px 28px rgba(0,0,0,.5);
+}
+body.is-pair #page-pair .pair-lbl,
+body.is-pair #page-pair .pair-steps,
+body.is-pair #page-pair .pair-pend-t,
+body.is-pair #page-pair .pair-done-t { color: #ffffff; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+body.is-pair #page-pair .pair-wait { color: #e8f1f8; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+body.is-pair #page-pair .pair-ghost { background: rgba(4,10,16,.66); color: #ffffff; border-color: rgba(255,255,255,.2); }
+body.is-pair #page-pair .phone-row {
+  background: rgba(4,10,16,.66); border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}
+body.is-pair #page-pair .phone-row .number { color: #ffffff; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+body.is-pair #page-pair .phone-row .plus { color: #ffffff; font-weight: 700; }
