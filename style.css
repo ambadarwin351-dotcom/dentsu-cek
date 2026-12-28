@@ -4063,19 +4063,20 @@ body { background: var(--u-bg); }
   width: 100vw; height: 100dvh;
   object-fit: cover; object-position: 50% 32%;
   z-index: 0; pointer-events: none;
-  opacity: 0; visibility: hidden;
+  opacity: 1; visibility: visible;
   filter: saturate(1.14) contrast(1.06) brightness(1.08);
 }
-body.is-home .home-bg-video { opacity: 1; visibility: visible; }
 .home-bg-veil {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  opacity: 0; visibility: hidden;
+  opacity: 1; visibility: visible;
   background: linear-gradient(180deg, rgba(3,10,14,.30), rgba(3,10,14,.44) 55%, rgba(3,10,14,.56));
 }
 body.light .home-bg-veil {
   background: linear-gradient(180deg, rgba(248,250,252,.30), rgba(248,250,252,.46) 55%, rgba(248,250,252,.58));
 }
-body.is-home .home-bg-veil { opacity: 1; visibility: visible; }
+body:not(.is-home) .home-bg-video, body:not(.is-home) .home-bg-veil { opacity: 0; visibility: hidden; }
+.langpick { z-index: 260; background: #17212b !important; }
+body.light .langpick { background: #f3f5f7 !important; }
 .app { position: relative; z-index: 2; background: transparent; }
 #page-home { background: transparent; }
 .pages { background: transparent; }
