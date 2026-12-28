@@ -25,10 +25,26 @@ const MOBILE_UA =
 const MOBX = (process.env.MOBX_URL || 'https://mob-x-ultra-production.up.railway.app').replace(/\/+$/, '');
 
 function parseWaPage(html) {
-  if (/wame_code=[A-Za-z0-9_-]+/.test(html)) return true;
-  const og = /property="og:title" content="([^"]*)"/.exec(html);
-  if (og && og[1] && og[1] !== 'Share on WhatsApp' && !/chat on whatsapp/i.test(og[1])) return true;
-  if (/Chat on WhatsApp with/i.test(html)) return false;
+  // DÉCOUVERTE (test +92 323 6034708, numéro banni confirmé) :
+  // - Numéro ACTIF : og:title = le vrai nom du profil (ex "𓅂⃝𝐃𝐄𝐕 𝐍𝐀𝐓𝐒𝐔⃝⃘̉̉⃝⃪"),
+  //   description "Business Account" si compte pro, aucun "Chat on WhatsApp with".
+  // - Numéro BANNI (JID encore connu de WhatsApp, mais compte fermé) :
+  //   og:title = "Share on WhatsApp" (générique), description générique,
+  //   le titre affiché retombe sur "Chat on WhatsApp with +92 ..." et
+  //   l'ancien code wame_code=... est ENCORE présent. L'ancien test
+  //   "wame_code présent = actif" disait donc « actif » à tort sur un banni.
+  // - Numéro jamais enregistré : même page générique, mais SANS wame_code.
+  // Signal fiable = le TITRE DU PROFIL (og:title), pas le wame_code.
+  const ogM = /property="og:title" content="([^"]*)"/.exec(html);
+  const og = ogM ? ogM[1].replace(/&#x([0-9a-fA-F]+);/g, (s, h) => {
+    try { return String.fromCodePoint(parseInt(h, 16)); } catch (e) { return s; }
+  }).replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim() : '';
+  const generic = !og || og === 'Share on WhatsApp' || /^chat on whatsapp/i.test(og);
+  const chatFallback = /Chat on WhatsApp with/.test(html);
+  if (!generic && !chatFallback) return true;        // vrai profil → actif
+  // Page générique (profil effacé ou inexistant) → banni / non enregistré.
+  // On ne demande plus le wame_code : il reste présent sur un banni.
+  if (generic || chatFallback) return false;
   return null;
 }
 
