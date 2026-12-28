@@ -4051,28 +4051,31 @@ body.light .bug-unlocked-text { color: #2f6b44; }
 @media (prefers-reduced-motion: reduce){.bug-fx-scan,.bug-fx-card::after{animation:none}.bug-fx.glitching .bug-fx-card{animation:none}}
 
 /* ==========================================================================
-   V20.10.4 — Vidéo de fond sur CHECK BAN / BAN WHATSAPP + icône WhatsApp
-   rouge en mode Ban. La vidéo tourne en boucle derrière les 2 boutons.
+   V20.10.5 — Vidéo en fond sur TOUT l'écran d'accueil + icône WhatsApp
+   rouge en mode Ban. La vidéo tourne en boucle derrière toute la page.
    ========================================================================== */
-.fuse-seg {
-  position: relative;
-  overflow: hidden;
-  border-color: rgba(255,255,255,.16);
-  box-shadow: 0 6px 22px rgba(0,0,0,.38);
-}
-.fuse-bg-video {
+#page-home { position: relative; }
+.home-bg-video {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 50%;
-  z-index: 0; pointer-events: none;
-  filter: saturate(1.12) contrast(1.05) brightness(1.06);
+  z-index: -1; pointer-events: none;
+  filter: saturate(1.14) contrast(1.06) brightness(1.08);
 }
-/* Voile léger pour que les textes restent lisibles sur la vidéo */
-.fuse-seg::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(3,10,14,.20), rgba(3,10,14,.34));
+/* Voile léger sur tout l'écran pour que les textes restent lisibles */
+#page-home::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(3,10,14,.34), rgba(3,10,14,.50) 55%, rgba(3,10,14,.62));
 }
-.fuse-seg-btn { position: relative; z-index: 2; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+body.light #page-home::before {
+  background: linear-gradient(180deg, rgba(248,250,252,.34), rgba(248,250,252,.52) 55%, rgba(248,250,252,.64));
+}
+#page-home > * { position: relative; z-index: 1; }
+.fuse-seg {
+  border-color: rgba(255,255,255,.16);
+  box-shadow: 0 6px 22px rgba(0,0,0,.38);
+}
+.fuse-seg-btn { text-shadow: 0 1px 8px rgba(0,0,0,.45); }
 /* CHECK BAN actif : vert (inchangé) */
 .fuse-seg-btn.fuse-check.is-on {
   background: linear-gradient(180deg, rgba(45,212,191,.92), rgba(13,148,136,.92));
