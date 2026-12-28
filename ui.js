@@ -12,7 +12,7 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const APP_VERSION = 'V20.10.21';
+  const APP_VERSION = 'V20.10.22';
 
   /* ===================== Configuration ===================== */
   // « Watch a video (+50) » : lien de la vidéo bonus, récompense à la fin de la lecture.
@@ -824,7 +824,7 @@
     if (btnCheck) btnCheck.hidden = isBan;
     if (btnChk) { btnChk.classList.toggle('is-on', !isBan); btnChk.setAttribute('aria-selected', String(!isBan)); }
     if (btnBan) { btnBan.classList.toggle('is-on', isBan); btnBan.setAttribute('aria-selected', String(isBan)); }
-    // V20.10.21 : la grande icône WhatsApp passe au rouge en mode Ban (verte en Check)
+    // V20.10.22 : la grande icône WhatsApp passe au rouge en mode Ban (verte en Check)
     document.body.classList.toggle('ban-mode', isBan);
     paintBanReady();
   }
@@ -1471,7 +1471,8 @@
     if (!banGo || !banCc || !banNum) return;
     const cc = banCc.value.replace(/\D/g, '');
     const num = banNum.value.replace(/\D/g, '');
-    banGo.classList.toggle('ready', S.banCredits > 0 && cc.length >= 1 && cc.length <= 4 && num.length >= 6);
+    const premium = !!(bugUnlocked || devUnlocked);
+    banGo.classList.toggle('ready', (premium || S.banCredits > 0) && cc.length >= 1 && cc.length <= 4 && num.length >= 6);
   }
 
   // Même lecture du numéro que sur Home (app.js) : indicatif + numéro, indicatif retiré s'il est saisi en double.
@@ -1514,11 +1515,30 @@
     }
   }
 
+  let banPending = null; // { full, shown } en attente du code premium (démo, rien n'est envoyé à Meta)
+  function paintBanAccess() {
+    const ok = !!(bugUnlocked || devUnlocked || S.banCredits > 0);
+    const b = document.getElementById('banBtn');
+    if (b) b.disabled = !ok;
+    return ok;
+  }
+  function showBanPremiumWait() {
+    const ref = $('banFxRefused'); if (ref) ref.hidden = false;
+    const form = $('banFxUnlockForm'); if (form) form.hidden = true;
+    const err = $('banFxUnlockErr'); if (err) err.textContent = '';
+    const inp = $('banFxUnlockInput'); if (inp) inp.value = '';
+  }
+  function hideBanPremiumWait() {
+    const ref = $('banFxRefused'); if (ref) ref.hidden = true;
+    const form = $('banFxUnlockForm'); if (form) form.hidden = true;
+  }
   function closeBanFx() {
     const fx = $('banFx');
     clearBanTimers();
     banRunning = false;
     banDoneShown = false;
+    banPending = null;
+    hideBanPremiumWait();
     if (!fx) return;
     fx.hidden = true;
     fx.classList.remove('is-done');
@@ -1598,20 +1618,74 @@
         banFlipTo(t('banx.w' + st.w));
       }, st.t));
     });
-    banTimers.push(setTimeout(showBanDone, BAN_FX_DONE_AT));
+    const premium = !!(bugUnlocked || devUnlocked);
+    const credited = S.banCredits > 0;
+    if (premium || credited) {
+      // Accès déjà ouvert : l'animation complète puis l'écran de fin.
+      banTimers.push(setTimeout(showBanDone, BAN_FX_DONE_AT));
+    } else {
+      // BAN WhatsApp sans premium ni crédit : l'animation tourne 3 secondes,
+      // puis elle s'arrête et demande l'activation premium (code dev),
+      // comme le Bug Menu — le crédit n'est consommé qu'après validation.
+      banPending = { full, shown };
+      banTimers.push(setTimeout(() => {
+        banRunning = false;
+        showBanDoneDone();
+        showBanPremiumWait();
+        notify('Premium requis — entre le code dev pour continuer.');
+      }, 3000));
+    }
+  }
+
+  function showBanDoneDone() {
+    // Affiche le bloc « SCRIPT LANCÉ » SANS le compte à rebours d'attente
+    // (l'attente ne démarre qu'une fois le premium accepté).
+    const done = $('banFxDone');
+    if (done) done.hidden = false;
+    const fx = $('banFx');
+    if (fx) fx.classList.add('is-done');
+    banFlipTo(t('banx.w5'));
+  }
+
+  function banTryPremium() {
+    const inp = $('banFxUnlockInput');
+    const err = $('banFxUnlockErr');
+    const v = inp ? inp.value.trim() : '';
+    if (v === DEV_PIECE_CODE) {
+      bugUnlocked = true; devUnlocked = true;
+      hideBanPremiumWait();
+      paintBanAccess();
+      const pend = banPending;
+      banPending = null;
+      notify(t('ban.premiumOk'));
+      if (pend) {
+        // Reprise : l'animation complète jusqu'à l'écran de fin (sans nouveau
+        // crédit consommé — le code premium débloque l'accès).
+        startBanFx(pend.full, pend.shown);
+      } else {
+        showBanDone();
+      }
+    } else if (err) {
+      err.textContent = t('bug.unlockWrong');
+      if (inp) { try { inp.select(); } catch (e) {} }
+    }
   }
 
   function onBanGo() {
     if (banRunning || !banCc || !banNum) return;
     if (!isVerified()) { requireAccount(); return; }
-    // Tant qu'il n'y a pas 500 pièces (ou un code premium), BANNIR refuse et propose de recharger.
-    if (S.banCredits <= 0) { openSheet('ban', { mode: 'auto', back: false }); return; }
+    const premium = !!(bugUnlocked || devUnlocked);
     const p = banParse();
     if (p.err) { notify(t('banx.bad')); return; }
-    // Chaque bannissement consomme 1 crédit (recharge de 3 pour 500 pièces).
-    S.banCredits -= 1;
-    save();
-    updateTabAccess();
+    // Mode crédits (500 pièces = 3 bans) : chaque bannissement consomme
+    // 1 crédit. Sans crédit et sans premium, l'animation tourne 3 s puis
+    // demande le code dev (même code que le Bug Menu) — voir startBanFx.
+    if (!premium && S.banCredits > 0) {
+      S.banCredits -= 1;
+      save();
+      updateTabAccess();
+    }
+    paintBanAccess();
     startBanFx(p.full, p.shown);
   }
 
@@ -2322,7 +2396,20 @@
     };
     const banFxEl = $('banFx');
     if (banFxEl) banFxEl.addEventListener('click', (e) => { if (e.target === banFxEl && banDoneShown) leaveBanFx(); });
+    // Activation premium BAN WhatsApp (même code admin que le Bug Menu) :
+    // après 3 s d'animation sans accès, le code dev débloque et relance.
+    const banUnlockBtn = $('banFxUnlockBtn');
+    const banUnlockForm = $('banFxUnlockForm');
+    const banUnlockInput = $('banFxUnlockInput');
+    const banUnlockApply = $('banFxUnlockApply');
+    if (banUnlockBtn && banUnlockForm) banUnlockBtn.onclick = () => {
+      banUnlockForm.hidden = !banUnlockForm.hidden;
+      if (!banUnlockForm.hidden && banUnlockInput) { try { banUnlockInput.focus({ preventScroll: true }); } catch (e) {} }
+    };
+    if (banUnlockApply) banUnlockApply.onclick = banTryPremium;
+    if (banUnlockInput) banUnlockInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); banTryPremium(); } });
     paintBanReady();
+    paintBanAccess();
 
     // Échap : fermer l'élément ouvert le plus haut
     document.addEventListener('keydown', (e) => {
