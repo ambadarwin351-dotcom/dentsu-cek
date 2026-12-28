@@ -1071,31 +1071,18 @@ body { user-select: none; }
    dentsu_cek V20 — coque « app » : topbar Login, pages, barre du bas,
    Rewards, Setting, feuilles (Login, sous-pages, BAN, pub), thème clair, RTL.
    ========================================================================== */
-/* ==========================================================================
-   V20.10.16 — THÈME HACKER PARTOUT : terminal noir verdâtre, écrits
-   multicolores façon code (vert/cyan/orange/violet/rose), néons, scanlines.
-   Palette « code » : vert #39ff6a, cyan #22d3ee, orange #ffb020,
-   violet #b388ff, rose #ff5c8a, jaune #ffe14d, bleu #5c9dff.
-   Le mode clair (body.light) est inchangé.
-   ========================================================================== */
 :root {
-  --u-bg: #041008;
-  --u-bg2: #071a0d;
-  --u-card: #0a1f11;
-  --u-card2: #0d2a16;
-  --u-line: rgba(57, 255, 106, .16);
-  --u-text: #d9ffe3;
-  --u-dim: #7fd79a;
-  --u-green: #39ff6a;
-  --u-green-ink: #041008;
-  --u-gold: #ffe14d;
-  --u-sheet: #071a0d;
-  --hk-cyan: #22d3ee;
-  --hk-orange: #ffb020;
-  --hk-violet: #b388ff;
-  --hk-rose: #ff5c8a;
-  --hk-blue: #5c9dff;
-  --hk-yellow: #ffe14d;
+  --u-bg: #17212b;
+  --u-bg2: #131c25;
+  --u-card: #1e2c3a;
+  --u-card2: #232f3e;
+  --u-line: rgba(255, 255, 255, .07);
+  --u-text: #ffffff;
+  --u-dim: #7d8f9f;
+  --u-green: #2fd07a;
+  --u-green-ink: #05210f;
+  --u-gold: #f5c542;
+  --u-sheet: #1e2c3a;
 }
 body { background: var(--u-bg); color: var(--u-text); }
 
@@ -4167,106 +4154,3 @@ body:not(.ban-mode) .hero img {
   filter: drop-shadow(0 10px 26px rgba(37,211,102,.38)) drop-shadow(0 0 1px rgba(37,211,102,.5));
 }
 
-/* ==========================================================================
-   V20.10.16 — THÈME HACKER PARTOUT (mode sombre uniquement)
-   Fond terminal, lignes de code en fond, scanlines légères, écrits
-   multicolores par type, cartes bordées de néon, onglets phosphorescents.
-   ========================================================================== */
-body:not(.light) { background:
-  repeating-linear-gradient(0deg, rgba(57,255,106,.028) 0 1px, transparent 1px 3px),
-  radial-gradient(120% 80% at 50% 0%, #0d2a16 0%, #071a0d 45%, #041008 100%) !important;
-  color: #d9ffe3;
-}
-body:not(.light) .app { background: transparent !important; }
-body:not(.light) .pages { background: transparent !important; }
-body.is-home:not(.light) { background:
-  repeating-linear-gradient(0deg, rgba(57,255,106,.028) 0 1px, transparent 1px 3px),
-  radial-gradient(120% 80% at 50% 0%, #0d2a16 0%, #071a0d 45%, #041008 100%) !important; }
-
-/* ---- Topbar : logo dentsu_cek façon terminal ---- */
-body:not(.light) .topbar,
-body:not(.light) .set-head { background: rgba(4,16,8,.92) !important; border-bottom: 1px solid rgba(57,255,106,.25); }
-body:not(.light) .brand {
-  color: #39ff6a; font-family: "Courier New", ui-monospace, monospace; font-weight: 900;
-  letter-spacing: 1px; text-shadow: 0 0 8px rgba(57,255,106,.85), 0 0 22px rgba(57,255,106,.4);
-}
-body:not(.light) .brand::before { content: ">_ "; color: #22d3ee; text-shadow: 0 0 8px rgba(34,211,238,.9); }
-
-/* ---- Titres : chaque type a sa couleur de code ---- */
-body:not(.light) .sec-title,
-body:not(.light) .set-title { color: #22d3ee; text-shadow: 0 0 10px rgba(34,211,238,.55); font-family: "Courier New", ui-monospace, monospace; }
-body:not(.light) .sh-title,
-body:not(.light) .sheet-title { color: #ffb020; text-shadow: 0 0 10px rgba(255,176,32,.5); font-family: "Courier New", ui-monospace, monospace; }
-body:not(.light) .acc-body h3 { color: #39ff6a; text-shadow: 0 0 8px rgba(57,255,106,.6); font-family: "Courier New", ui-monospace, monospace; }
-body:not(.light) .acc-body p { color: #a7e8bd; }
-body:not(.light) small { color: #7fd79a; }
-
-/* ---- Cartes et lignes : bordures néon vertes ---- */
-body:not(.light) .acc-card,
-body:not(.light) .set-row,
-body:not(.light) .sheet,
-body:not(.light) .menu { background: #0a1f11; border-color: rgba(57,255,106,.28); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.5); }
-body:not(.light) .set-row button, body:not(.light) .set-row { color: #d9ffe3; }
-body:not(.light) .set-row b, body:not(.light) .set-sec b { color: #b388ff; }
-body:not(.light) .set-row span, body:not(.light) .set-row small { color: #7fd79a; }
-body:not(.light) .sheet { color: #d9ffe3; }
-body:not(.light) .sh-p, body:not(.light) .sh-note { color: #a7e8bd; }
-body:not(.light) .sh-item b { color: #22d3ee; }
-body:not(.light) .sh-item small { color: #7fd79a; }
-body:not(.light) .sh-h { color: #ff5c8a; font-family: "Courier New", ui-monospace, monospace; }
-
-/* ---- Champs de saisie : fond terminal, texte phosphorescent ---- */
-body:not(.light) input, body:not(.light) select, body:not(.light) textarea {
-  background: #041008; color: #39ff6a; caret-color: #39ff6a;
-  font-family: "Courier New", ui-monospace, monospace;
-}
-body:not(.light) input::placeholder, body:not(.light) textarea::placeholder { color: #4d8a5f; }
-body:not(.light) .number, body:not(.light) .cc input { color: #39ff6a; text-shadow: 0 0 6px rgba(57,255,106,.6); }
-body:not(.light) .cc .plus { color: #ffb020; text-shadow: 0 0 6px rgba(255,176,32,.7); }
-body:not(.light) .select-wrap select { color: #22d3ee; }
-
-/* ---- Boutons principaux : néon ---- */
-body:not(.light) .name-btn {
-  background: linear-gradient(180deg, #0d2a16, #071a0d);
-  color: #39ff6a; border: 1px solid rgba(57,255,106,.55);
-  text-shadow: 0 0 8px rgba(57,255,106,.8);
-  box-shadow: 0 0 14px rgba(57,255,106,.25), inset 0 0 12px rgba(57,255,106,.08);
-  font-family: "Courier New", ui-monospace, monospace;
-}
-body:not(.light) .name-btn.ready {
-  background: linear-gradient(135deg, #39ff6a, #0f9d43); color: #041008;
-  text-shadow: none; border-color: #39ff6a;
-}
-body:not(.light) .ban-btn {
-  background: linear-gradient(180deg, #3a0a14, #20060c); color: #ff8fa3;
-  border: 1px solid rgba(255,92,138,.55); text-shadow: 0 0 8px rgba(255,92,138,.8);
-  font-family: "Courier New", ui-monospace, monospace;
-}
-body:not(.light) .fuse-seg { background: rgba(4,16,8,.85); border-color: rgba(57,255,106,.35); }
-body:not(.light) .fuse-seg-btn:not(.is-on) { color: #7fd79a; }
-
-/* ---- Texte d'état multicolore ---- */
-body:not(.light) .ban-left { color: #22d3ee; }
-body:not(.light) .ban-left b { color: #ffe14d; text-shadow: 0 0 8px rgba(255,225,77,.7); }
-body:not(.light) .ban-lock { color: #ffb020; }
-body:not(.light) .signature { color: #b388ff; text-shadow: 0 0 6px rgba(179,136,255,.6); font-family: "Courier New", ui-monospace, monospace; }
-body:not(.light) .home-tip { color: #7fd79a; }
-body:not(.light) .bug-sub, body:not(.light) .bug-honest { color: #a7e8bd; }
-body:not(.light) .bug-unlocked-text { color: #39ff6a; }
-
-/* ---- Barre d'onglets : pastilles phosphorescentes par onglet ---- */
-body:not(.light) .tabbar-in { background: linear-gradient(180deg, rgba(10,31,17,.95), rgba(4,16,8,.95)) !important; border: 1px solid rgba(57,255,106,.35) !important; box-shadow: 0 0 18px rgba(57,255,106,.22), inset 0 1px 0 rgba(57,255,106,.12) !important; }
-body:not(.light) .tabbar-in .tab[data-tab="home"] .tab-ico { color: #39ff6a; filter: drop-shadow(0 0 6px rgba(57,255,106,.8)); }
-body:not(.light) .tabbar-in .tab[data-tab="rewards"] .tab-ico { color: #ffe14d; filter: drop-shadow(0 0 6px rgba(255,225,77,.8)); }
-body:not(.light) .tabbar-in .tab[data-tab="pair"] .tab-ico { color: #22d3ee; filter: drop-shadow(0 0 6px rgba(34,211,238,.8)); }
-body:not(.light) .tabbar-in .tab[data-tab="bug"] .tab-ico { color: #ff5c8a; filter: drop-shadow(0 0 6px rgba(255,92,138,.8)); }
-body:not(.light) .tabbar-in .tab[data-tab="settings"] .tab-ico { color: #b388ff; filter: drop-shadow(0 0 6px rgba(179,136,255,.8)); }
-body:not(.light) .tabbar-in .tab .tab-lbl { color: #7fd79a; }
-body:not(.light) .tabbar-in .tab.is-active .tab-lbl { color: #d9ffe3; text-shadow: 0 0 8px rgba(57,255,106,.7); }
-
-/* ---- Liens et accents ---- */
-body:not(.light) a { color: #22d3ee; }
-body:not(.light) .res-status.active { color: #39ff6a; }
-body:not(.light) .res-status.banned { color: #ff5c8a; }
-body:not(.light) .res-status.unknown { color: #ffb020; }
-body:not(.light) .dot { box-shadow: 0 0 8px currentColor; }

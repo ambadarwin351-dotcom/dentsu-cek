@@ -12,7 +12,7 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const APP_VERSION = 'V20.10.16';
+  const APP_VERSION = 'V20.10.17';
 
   /* ===================== Configuration ===================== */
   // « Watch a video (+50) » : lien de la vidéo bonus, récompense à la fin de la lecture.
@@ -824,7 +824,7 @@
     if (btnCheck) btnCheck.hidden = isBan;
     if (btnChk) { btnChk.classList.toggle('is-on', !isBan); btnChk.setAttribute('aria-selected', String(!isBan)); }
     if (btnBan) { btnBan.classList.toggle('is-on', isBan); btnBan.setAttribute('aria-selected', String(isBan)); }
-    // V20.10.16 : la grande icône WhatsApp passe au rouge en mode Ban (verte en Check)
+    // V20.10.17 : la grande icône WhatsApp passe au rouge en mode Ban (verte en Check)
     document.body.classList.toggle('ban-mode', isBan);
     paintBanReady();
   }
@@ -2110,7 +2110,7 @@
     const sw = $('themeSwitch');
     if (sw) sw.setAttribute('aria-checked', light ? 'true' : 'false');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', light ? '#f3f5f7' : '#041008');
+    if (meta) meta.setAttribute('content', light ? '#f3f5f7' : '#17212b');
   }
 
   /* ===================== Notifications ===================== */
@@ -2342,7 +2342,7 @@
     document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
     document.body.classList.toggle('light', S.theme === 'light');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', S.theme === 'light' ? '#f3f5f7' : '#041008');
+    if (meta) meta.setAttribute('content', S.theme === 'light' ? '#f3f5f7' : '#17212b');
 
     bind();
     applyLang(LANG);
