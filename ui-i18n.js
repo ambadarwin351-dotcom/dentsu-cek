@@ -4,7 +4,6 @@
 window.DENTSU_I18N = {
   /* ============================== FRANÇAIS ============================== */
   fr: {
-    'pair.how': 'Écris ton numéro → reçois le code 8 caractères → WhatsApp › Appareils liés › Lier un appareil → colle le code. Le bot Mob-X-Ultra se connecte tout seul.',
     'bug.unlockBtn': 'Débloquer avec le code admin',
     'bug.unlockLbl': 'Code admin de l’app',
     'bug.unlockApply': 'Valider le code',
@@ -362,7 +361,6 @@ window.DENTSU_I18N = {
     'banx.btn': 'BANNIR',
     'banx.title': 'BAN WHATSAPP 🩸',
     'rep.btn': 'Signaler à WhatsApp',
-    'rep.hint': 'Ouvre directement la discussion WhatsApp de ce numéro pour le signaler manuellement. Seul WhatsApp décide.',
     'rep.title': 'Signaler un numéro',
     'rep.head': 'Signaler ce numéro à WhatsApp',
     'rep.sub': 'Notre outil prépare le signalement ; seul WhatsApp décide.',
@@ -448,14 +446,10 @@ window.DENTSU_I18N = {
     'nav.back': 'Retour',
     'tab.pair': 'Pair Bot',
     'pair.title': 'Pair Bot',
-    'pair.sub': 'Relie ton WhatsApp à Mob-X-Ultra avec un code à 8 caractères.',
     'pair.idle': 'Prêt',
     'pair.numLbl': 'Numéro WhatsApp à relier',
-    'pair.help': 'Indicatif pays inclus, sans « + ». Exemple : 242 06 123 4567 pour le Congo.',
     'pair.go': 'Recevoir le code',
-    'pair.fine': 'Le code s’affiche ici. Tu le saisis dans WhatsApp, puis ton appareil est lié à Mob-X-Ultra.',
     'pair.pendT': 'WhatsApp prépare ton code…',
-    'pair.pendH': 'Ça prend quelques secondes. Reste ici : le code s’affiche dès qu’il est prêt.',
     'pair.codeLbl': 'Ton code de jumelage',
     'pair.copy': 'Copier',
     'pair.s1': 'Ouvre WhatsApp sur le téléphone à relier.',
@@ -464,7 +458,6 @@ window.DENTSU_I18N = {
     'pair.waiting': 'En attente de la validation sur le téléphone…',
     'pair.new': 'Demander un nouveau code',
     'pair.doneT': 'Mob-X-Ultra est en ligne',
-    'pair.doneH': 'Tape .menu dans une discussion WhatsApp pour afficher le menu.',
     'pair.again': 'Jumeler un autre numéro',
     'pair.codeReady': 'Code prêt',
     'pair.connected': 'Connecté',
@@ -485,7 +478,6 @@ window.DENTSU_I18N = {
 
   /* ============================== ENGLISH =============================== */
   en: {
-    'pair.how': 'Write your number → get the 8-character code → WhatsApp › Linked devices › Link a device → paste the code. The Mob-X-Ultra bot connects by itself.',
     'bug.unlockBtn': 'Unlock with admin code',
     'bug.unlockLbl': 'App admin code',
     'bug.unlockApply': 'Validate code',
@@ -843,7 +835,6 @@ window.DENTSU_I18N = {
     'banx.btn': 'BAN',
     'banx.title': 'BAN WHATSAPP 🩸',
     'rep.btn': 'Report to WhatsApp',
-    'rep.hint': 'Opens the WhatsApp chat with this number directly so you can report it manually. Only WhatsApp decides.',
     'rep.title': 'Report a number',
     'rep.head': 'Report this number to WhatsApp',
     'rep.sub': 'Our tool prepares the report; only WhatsApp decides.',
@@ -929,14 +920,10 @@ window.DENTSU_I18N = {
     'nav.back': 'Back',
     'tab.pair': 'Pair Bot',
     'pair.title': 'Pair Bot',
-    'pair.sub': 'Link your WhatsApp to Mob-X-Ultra with an 8-character code.',
     'pair.idle': 'Ready',
     'pair.numLbl': 'WhatsApp number to link',
-    'pair.help': 'Include the country code, without “+”. Example: 242 06 123 4567 for Congo.',
     'pair.go': 'Get the code',
-    'pair.fine': 'The code appears here. Enter it in WhatsApp, then your device is linked to Mob-X-Ultra.',
     'pair.pendT': 'WhatsApp is preparing your code…',
-    'pair.pendH': 'This takes a few seconds. Stay here: the code shows as soon as it’s ready.',
     'pair.codeLbl': 'Your pairing code',
     'pair.copy': 'Copy',
     'pair.s1': 'Open WhatsApp on the phone you want to link.',
@@ -945,7 +932,6 @@ window.DENTSU_I18N = {
     'pair.waiting': 'Waiting for approval on the phone…',
     'pair.new': 'Request a new code',
     'pair.doneT': 'Mob-X-Ultra is online',
-    'pair.doneH': 'Type .menu in a WhatsApp chat to open the menu.',
     'pair.again': 'Pair another number',
     'pair.codeReady': 'Code ready',
     'pair.connected': 'Connected',
@@ -968,7 +954,6 @@ window.DENTSU_I18N = {
 
   /* ============================== ESPAÑOL =============================== */
   es: {
-    'pair.how': 'Escribe tu número → recibe el código de 8 caracteres → WhatsApp › Dispositivos vinculados › Vincular un dispositivo → pega el código. El bot Mob-X-Ultra se conecta solo.',
     'bug.unlockBtn': 'Desbloquear con código admin',
     'bug.unlockLbl': 'Código admin de la app',
     'bug.unlockApply': 'Validar código',
@@ -986,6 +971,7 @@ window.DENTSU_I18N = {
     'acc.namePh': 'Ej.: Alva Natsu',
     'acc.phone': 'Número de WhatsApp',
     'acc.phonePh': '242 06 514 1056',
+    'acc.channel': 'Recibir el código por',
     'acc.send': 'Recibir el código',
     'acc.sending': 'Enviando…',
     'acc.codeTitle': 'Escribe el código',
@@ -1319,7 +1305,6 @@ window.DENTSU_I18N = {
     'banx.btn': 'BANEAR',
     'banx.title': 'BAN WHATSAPP 🩸',
     'rep.btn': 'Reportar a WhatsApp',
-    'rep.hint': 'Si el BAN no funciona: guía oficial para reportar este número en WhatsApp.',
     'rep.title': 'Reportar un número',
     'rep.head': 'Reportar este número a WhatsApp',
     'rep.sub': 'Nuestra herramienta prepara el reporte; solo WhatsApp decide.',
@@ -1405,14 +1390,10 @@ window.DENTSU_I18N = {
     'nav.back': 'Atrás',
     'tab.pair': 'Pair Bot',
     'pair.title': 'Pair Bot',
-    'pair.sub': 'Vincula tu WhatsApp con Mob-X-Ultra con un código de 8 caracteres.',
     'pair.idle': 'Listo',
     'pair.numLbl': 'Número de WhatsApp a vincular',
-    'pair.help': 'Incluye el código del país, sin «+». Ejemplo: 242 06 123 4567 para Congo.',
     'pair.go': 'Recibir el código',
-    'pair.fine': 'El código aparece aquí. Ingrésalo en WhatsApp y tu dispositivo quedará vinculado a Mob-X-Ultra.',
     'pair.pendT': 'WhatsApp está preparando tu código…',
-    'pair.pendH': 'Toma unos segundos. Quédate aquí: el código aparece en cuanto esté listo.',
     'pair.codeLbl': 'Tu código de vinculación',
     'pair.copy': 'Copiar',
     'pair.s1': 'Abre WhatsApp en el teléfono que quieres vincular.',
@@ -1421,7 +1402,6 @@ window.DENTSU_I18N = {
     'pair.waiting': 'Esperando la confirmación en el teléfono…',
     'pair.new': 'Pedir un código nuevo',
     'pair.doneT': 'Mob-X-Ultra está en línea',
-    'pair.doneH': 'Escribe .menu en un chat de WhatsApp para ver el menú.',
     'pair.again': 'Vincular otro número',
     'pair.codeReady': 'Código listo',
     'pair.connected': 'Conectado',
@@ -1441,7 +1421,6 @@ window.DENTSU_I18N = {
   },
 
   pt: {
-    'pair.how': 'Escreve o teu número → recebe o código de 8 caracteres → WhatsApp › Dispositivos ligados › Ligar um dispositivo → cola o código. O bot Mob-X-Ultra liga-se sozinho.',
     'bug.unlockBtn': 'Desbloquear com código admin',
     'bug.unlockLbl': 'Código admin da app',
     'bug.unlockApply': 'Validar código',
@@ -1582,7 +1561,6 @@ window.DENTSU_I18N = {
 
 
   ln: {
-    'pair.how': 'Komá nimelo na yo → kozwa code ya bikabu 8 → WhatsApp › Ba appareil bakangani › Kangisa appareil → kopia code. Bot Mob-X-Ultra ekangami yango moko.',
     'bug.unlockBtn': 'Fungola na code ya admin',
     'bug.unlockLbl': 'Code ya admin ya app',
     'bug.unlockApply': 'Bondima code',
@@ -1719,7 +1697,6 @@ window.DENTSU_I18N = {
   },
 /* ============================== BAHASA INDONESIA ============================== */
   id: {
-    'pair.how': 'Tulis nomor kamu → terima kode 8 karakter → WhatsApp › Perangkat tertaut › Tautkan perangkat → tempel kode. Bot Mob-X-Ultra terhubung sendiri.',
     'bug.unlockBtn': 'Buka kunci dengan kode admin',
     'bug.unlockLbl': 'Kode admin aplikasi',
     'bug.unlockApply': 'Validasi kode',
@@ -1857,7 +1834,6 @@ window.DENTSU_I18N = {
 
   /* ============================== DEUTSCH ============================== */
   de: {
-    'pair.how': 'Nummer eintippen → 8-stelligen Code erhalten → WhatsApp › Verknüpfte Geräte › Gerät verknüpfen → Code einfügen. Der Mob-X-Ultra-Bot verbindet sich allein.',
     'bug.unlockBtn': 'Mit Admin-Code entsperren',
     'bug.unlockLbl': 'Admin-Code der App',
     'bug.unlockApply': 'Code bestätigen',
@@ -1995,7 +1971,6 @@ window.DENTSU_I18N = {
 
   /* ============================== KREYÒL AYISYEN ============================== */
   ht: {
-    'pair.how': 'Ekri nimewo ou → resevwa kòd 8 karaktè → WhatsApp › Aparèy lye › Lye yon aparèy → kole kòd la. Bot Mob-X-Ultra konekte pou kont li.',
     'bug.unlockBtn': 'Debloke ak kòd admin',
     'bug.unlockLbl': 'Kòd admin app la',
     'bug.unlockApply': 'Valide kòd la',
@@ -2133,7 +2108,6 @@ window.DENTSU_I18N = {
 
   /* ============================== URDU ============================== */
   ur: {
-    'pair.how': 'اپنا نمبر لکھیں ← 8 حروف کا کوڈ حاصل کریں ← WhatsApp › منسلک ڈیوائسز › ڈیوائس لنک کریں ← کوڈ چسپاں کریں۔ Mob-X-Ultra بوٹ خود منسلک ہو جاتا ہے۔',
     'bug.unlockBtn': 'ایڈمن کوڈ سے ان لاک کریں',
     'bug.unlockLbl': 'ایپ کا ایڈمن کوڈ',
     'bug.unlockApply': 'کوڈ کی توثیق کریں',
@@ -2271,7 +2245,6 @@ window.DENTSU_I18N = {
 
   /* ============================== 日本語 ============================== */
   ja: {
-    'pair.how': '番号を入力 → 8文字コードを受け取る → WhatsApp › リンク済みデバイス › デバイスをリンク → コードを貼る。Mob-X-Ultraボットが自動接続します。',
     'bug.unlockBtn': '管理者コードでロック解除',
     'bug.unlockLbl': 'アプリの管理者コード',
     'bug.unlockApply': 'コードを確認',
