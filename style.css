@@ -4069,10 +4069,14 @@ body { background: var(--u-bg); }
 .home-bg-veil {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
   opacity: 1; visibility: visible;
-  background: linear-gradient(180deg, rgba(3,10,14,.30), rgba(3,10,14,.44) 55%, rgba(3,10,14,.56));
+  /* Voile nettement plus foncé (V20.10.14) : les écrits restent lisibles
+     même sur les zones claires de la vidéo (visage, torche). */
+  background:
+    linear-gradient(180deg, rgba(2,6,10,.62), rgba(2,6,10,.60) 45%, rgba(2,6,10,.68)),
+    radial-gradient(120% 90% at 50% 40%, transparent 30%, rgba(2,6,10,.35) 100%);
 }
 body.light .home-bg-veil {
-  background: linear-gradient(180deg, rgba(248,250,252,.30), rgba(248,250,252,.46) 55%, rgba(248,250,252,.58));
+  background: linear-gradient(180deg, rgba(248,250,252,.62), rgba(248,250,252,.64) 55%, rgba(248,250,252,.70));
 }
 body:not(.is-home) .home-bg-video, body:not(.is-home) .home-bg-veil { opacity: 0; visibility: hidden; }
 .langpick { z-index: 260; background: #17212b !important; }
@@ -4085,10 +4089,50 @@ body:not(.light) .app { background: #17212b; }
 #page-home { background: transparent; }
 .pages { background: transparent; }
 .fuse-seg {
-  border-color: rgba(255,255,255,.16);
-  box-shadow: 0 6px 22px rgba(0,0,0,.38);
+  border-color: rgba(255,255,255,.28);
+  background: rgba(4,10,16,.72);
+  box-shadow: 0 6px 22px rgba(0,0,0,.55);
 }
+body.light .fuse-seg { background: rgba(255,255,255,.72); }
 .fuse-seg-btn { text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.fuse-seg-btn:not(.is-on) { color: #dbe7f3; font-weight: 800; }
+/* V20.10.14 — Fonds sombres derrière les champs et textes de l'accueil,
+   pour qu'ils se lisent nettement par-dessus la vidéo. */
+body.is-home #page-home .select-wrap,
+body.is-home #page-home .phone-row {
+  background: rgba(4,10,16,.66);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}
+body.is-home #page-home .select-wrap { border-bottom: 0; }
+body.is-home #page-home .select-wrap select { color: #ffffff; font-weight: 700; }
+body.is-home #page-home .phone-row .cc input,
+body.is-home #page-home .phone-row .number {
+  color: #ffffff; font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0,0,0,.8);
+}
+body.is-home #page-home .phone-row .plus { color: #ffffff; font-weight: 700; }
+body.is-home #page-home .ban-left {
+  color: #e8f1f8; font-weight: 700;
+  background: rgba(4,10,16,.62);
+  border-radius: 999px; padding: 6px 14px; width: fit-content; margin: 12px auto 0;
+  text-shadow: 0 1px 4px rgba(0,0,0,.6);
+}
+body.is-home #page-home .ban-lock {
+  color: #ffd9de; font-weight: 700;
+  background: rgba(4,10,16,.62);
+  border-radius: 12px; padding: 8px 12px;
+  text-shadow: 0 1px 4px rgba(0,0,0,.6);
+}
+body.is-home #page-home .report-hint {
+  color: #e8f1f8; font-weight: 600;
+  background: rgba(4,10,16,.60);
+  border-radius: 12px; padding: 8px 12px;
+  text-shadow: 0 1px 4px rgba(0,0,0,.6);
+}
+body.is-home #page-home .signature { color: #cfe0ee; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+body.is-home .topbar { background: rgba(4,10,16,.72) !important; border-radius: 0 0 14px 14px; }
 /* CHECK BAN actif : vert (inchangé) */
 .fuse-seg-btn.fuse-check.is-on {
   background: linear-gradient(180deg, rgba(45,212,191,.92), rgba(13,148,136,.92));

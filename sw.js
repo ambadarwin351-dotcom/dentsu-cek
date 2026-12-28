@@ -1,4 +1,4 @@
-const CACHE = 'dentsu-cek-V20.10.13';
+const CACHE = 'dentsu-cek-V20.10.14';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './img/whatsapp.svg',
   './icons/icon-192-v19.png',
   './icons/icon-512-v19.png',
+  './bg-video.mp4',
 ];
 
 /*
@@ -68,7 +69,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
-  if (url.pathname.endsWith('.mp4')) return; // vidéo : réseau direct + range, jamais en cache SW
+  if (url.pathname.endsWith('.mp4') && req.headers.get('range')) return; // range vidéo : réseau direct, jamais en cache
 
   e.respondWith(
     (async () => {
@@ -77,7 +78,7 @@ self.addEventListener('fetch', (e) => {
 
       if (hit) {
         // Rafraîchit en arrière-plan pour que la PROCHAINE ouverture ait la dernière version.
-        // Vidéo exclue du cache (requêtes Range) : on la sert toujours depuis le réseau.
+        // La vidéo ne se rafraîchit pas en arrière-plan (2,6 Mo) : version déjà en cache conservée.
         if (!url.pathname.endsWith('.mp4')) {
           fetch(req)
             .then((res) => {
@@ -97,6 +98,8 @@ self.addEventListener('fetch', (e) => {
         }
         return res;
       } catch (err) {
+        // Vidéo hors ligne : réponse en cache si disponible, sinon rien (le fond uni prend le relais).
+        if (url.pathname.endsWith('.mp4') && hit) return hit;
         // Hors ligne et pas en cache : on retombe sur la coquille de l'app.
         const shell = await cache.match('./index.html').then((h) => h || cache.match('./'));
         if (shell) return shell;
