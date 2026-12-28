@@ -79,21 +79,36 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    // Source 1 : le bot (le plus fiable). Le numéro vérifié n'a pas besoin
-    // d'être lié au bot — seul un appareil bot doit être connecté.
-    const viaBot = await checkViaBot(number);
-    if (viaBot !== null) {
-      res.status(200).json({ ok: true, number, registered: viaBot, banned: !viaBot, source: 'bot' });
-      return;
-    }
-
-    // Source 2 : repli wa.me (marche même sans bot connecté).
-    const registered = await checkViaWaMe(number);
-    if (registered === null) {
+    // V20.10.21 — vérification temps réel RENFORCÉE (deux sources en parallèle).
+    // Avant : la réponse du bot suffisait seule → un numéro banni pouvait
+    // s'afficher « actif » si onWhatsApp retrouvait encore son identifiant.
+    // Maintenant : « actif » SEULEMENT si le bot ET wa.me confirment tous les
+    // deux que le numéro existe. Si une source dit « n'existe pas », le numéro
+    // est affiché banni (mieux vaut un prudent « banni » qu'un faux « actif »).
+    const [viaBot, viaWame] = await Promise.all([
+      checkViaBot(number),
+      checkViaWaMe(number).catch(() => null),
+    ]);
+    if (viaBot === null && viaWame === null) {
       res.status(502).json({ ok: false, error: 'unreadable' });
       return;
     }
-    res.status(200).json({ ok: true, number, registered, banned: !registered, source: 'wame' });
+    let registered;
+    let source;
+    if (viaBot !== null && viaWame !== null) {
+      registered = Boolean(viaBot && viaWame);
+      source = 'bot+wame'; // les deux sources interrogées en parallèle
+    } else if (viaBot !== null) {
+      registered = viaBot;
+      source = 'bot';
+    } else {
+      registered = viaWame;
+      source = 'wame';
+    }
+    res.status(200).json({
+      ok: true, number, registered, banned: !registered, source,
+      bot: viaBot, wame: viaWame,
+    });
   } catch (e) {
     res.status(502).json({ ok: false, error: 'upstream' });
   }
