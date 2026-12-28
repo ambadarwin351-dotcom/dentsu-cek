@@ -4077,6 +4077,10 @@ body.light .home-bg-veil {
 body:not(.is-home) .home-bg-video, body:not(.is-home) .home-bg-veil { opacity: 0; visibility: hidden; }
 .langpick { z-index: 260; background: #17212b !important; }
 body.light .langpick { background: #f3f5f7 !important; }
+body.is-home:not(.light) .app { background: transparent !important; }
+body.is-home:not(.light) .pages { background: transparent !important; }
+body.is-home:not(.light) { background: transparent !important; }
+body:not(.light) .app { background: #17212b; }
 .app { position: relative; z-index: 2; background: transparent; }
 #page-home { background: transparent; }
 .pages { background: transparent; }
