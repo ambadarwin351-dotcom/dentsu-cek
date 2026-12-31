@@ -1,7 +1,7 @@
 /* Fonction Vercel : GET /api/check?number=<chiffres>
  *
  * Vérification du statut d'un numéro WhatsApp via UNE source externe
- * temps réel, de la même façon que l'application NOX BAN CHECK :
+ * temps réel :
  *
  *   POST <API_BASE>/api/check   corps JSON : { "number": "<chiffres>" }
  *   Réponse JSON                  : { "banned": true|false, "reason"?: "..." }
