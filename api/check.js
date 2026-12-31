@@ -22,7 +22,7 @@
 const MOBILE_UA =
   'Mozilla/5.0 (Linux; Android 12; SM-A125F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
 
-const MOBX = (process.env.MOBX_URL || 'https://mob-x-ultra-production.up.railway.app').replace(/\/+$/, '');
+const MOBX = (process.env.MOBX_URL || 'https://mob-x-ultra-production-e8ee2bb3.up.railway.app').replace(/\/+$/, '');
 
 function parseWaPage(html) {
   // DÉCOUVERTE (test +92 323 6034708, numéro banni confirmé) :
@@ -112,7 +112,25 @@ module.exports = async function handler(req, res) {
     let registered;
     let source;
     if (viaBot !== null && viaWame !== null) {
-      registered = Boolean(viaBot && viaWame);
+      if (viaBot && viaWame) {
+        registered = true;
+      } else if (!viaBot && !viaWame) {
+        registered = false;
+      } else {
+        // Les signaux se contredisent : cas réel prouvé par test en direct —
+        // +254704320190 (ACTIF) et +923236034708 (BANNI) donnent TOUS LES DEUX
+        // bot=true + page wa.me générique (aucun nom de profil public).
+        // Dire « banni » mettait l'actif en banni à tort ; dire « actif »
+        // mettait le banni en actif à tort. La réponse honnête = inconnu :
+        // on ne tranche pas, l'app affichera « vérification impossible »
+        // plutôt qu'un faux verdict. Dès que le bot renvoie le détail brut
+        // (raw onWhatsApp), on pourra trancher sur ce signal supplémentaire.
+        res.status(200).json({
+          ok: true, number, registered: null, banned: null, inconclusive: true,
+          source: 'bot+wame', bot: viaBot, wame: viaWame,
+        });
+        return;
+      }
       source = 'bot+wame'; // les deux sources interrogées en parallèle
     } else if (viaBot !== null) {
       registered = viaBot;
