@@ -6,26 +6,19 @@
  *     POST <BOT_URL>/check { phone } + x-bot-secret -> onWhatsApp exact.
  *     WhatsApp répond lui-même si le numéro existe encore sur le réseau.
  *     Mob-X-Ultra n'est PAS utilisé ici (Pair Bot auxiliaire seulement).
- *  2) SECOURS — API externe temps réel :
- *     POST <CHECK_API_BASE>/api/check { number } -> { banned, reason? }
- *     (répond souvent "banned:false" même pour un numéro inexistant,
- *      et "reason:fail" quand son serveur ne tranche pas : jamais seul
- *      pour déclarer "actif" quand wa.me contredit)
- *  3) DERNIER RECOURS — page publique https://wa.me/<numéro> :
+ *  2) DERNIER RECOURS — page publique https://wa.me/<numéro> :
  *     "profile" (vrai nom), "generic_code" (page générique + code),
  *     "generic_nocode" (page générique sans code = absent de WhatsApp).
  *
  * Règles :
- *  - bot jumelé répond          -> verdict du bot (source principale)
- *  - generic_nocode             -> banni (un numéro absent de WhatsApp
- *                                  ne peut jamais être "actif")
- *  - profile + API non banni    -> actif
- *  - profile + API banni        -> indécis
- *  - generic_code + API banni   -> banni
- *  - generic_code + API fail    -> indécis (actif sans profil public OU
- *                                  banni recyclé : même signal public)
- *  - generic_code + API ok      -> actif
- *  - wa.me injoignable          -> verdict de l'API seul
+ *  - bot jumelé répond      -> verdict du bot (source principale)
+ *  - generic_nocode         -> banni (un numéro absent de WhatsApp
+ *                              ne peut jamais être "actif")
+ *  - profile                -> actif
+ *  - generic_code           -> indécis : actif sans profil public OU
+ *                              banni recyclé donnent le même signal
+ *                              public, on ne tranche pas à tort
+ *  - wa.me injoignable      -> erreur unreadable
  *
  * Réponse : { ok: true, number, registered, banned, source, ... }
  *        ou { ok: false, error }
@@ -33,9 +26,6 @@
 
 const BOT_URL = String(process.env.BOT_URL || '').trim().replace(/\/+$/, '');
 const BOT_SECRET = String(process.env.BOT_SHARED_SECRET || '').trim();
-const API_BASE = String(process.env.CHECK_API_BASE || 'https://checkban-jet.vercel.app')
-  .trim()
-  .replace(/\/+$/, '');
 const TIMEOUT_MS = 20000;
 
 const MOBILE_UA =
@@ -55,26 +45,6 @@ async function checkViaBot(number) {
     const data = await r.json().catch(() => null);
     if (data && data.ok && typeof data.exists === 'boolean') return data.exists;
     return null; // bot non jumelé (wa_offline) ou injoignable
-  } catch (e) {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function checkViaApi(number) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
-  try {
-    const r = await fetch(API_BASE + '/api/check', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ number }),
-      signal: ctl.signal,
-    });
-    const data = await r.json().catch(() => null);
-    if (!r.ok || !data || typeof data.banned !== 'boolean') return null;
-    return { banned: data.banned, failed: data.reason === 'fail' };
   } catch (e) {
     return null;
   } finally {
@@ -130,43 +100,29 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const [viaBot, api, wame] = await Promise.all([
+    const [viaBot, wame] = await Promise.all([
       checkViaBot(number),
-      checkViaApi(number),
       checkViaWaMe(number),
     ]);
 
-    const inconclusive = () => res.status(200).json({
-      ok: true, number, registered: null, banned: null, inconclusive: true,
-      source: 'api+wame', wame, apiBanned: api ? api.banned : null, bot: viaBot,
-    });
     const verdict = (registered, source) => res.status(200).json({
       ok: true, number, registered, banned: !registered,
-      source, wame, apiBanned: api ? api.banned : null, bot: viaBot,
+      source, wame, bot: viaBot,
+    });
+    const inconclusive = () => res.status(200).json({
+      ok: true, number, registered: null, banned: null, inconclusive: true,
+      source: 'wame', wame, bot: viaBot,
     });
 
     // 1) Bot dentsu_cek jumelé = juge principal (WhatsApp répond lui-même).
     if (viaBot !== null) return verdict(viaBot, 'bot');
 
-    // 2)+3) Bot pas jumelé : API en secours + wa.me.
-    if (wame === 'generic_nocode') return verdict(false, 'api+wame');
-    if (wame === 'profile') {
-      if (api && api.banned) return inconclusive();
-      return verdict(true, 'api+wame');
-    }
-    if (wame === 'generic_code') {
-      if (api && api.banned) return verdict(false, 'api+wame');
-      if (!api) return inconclusive();
-      if (api.failed) return inconclusive();
-      return verdict(true, 'api+wame');
-    }
+    // 2) Bot pas jumelé : page publique wa.me.
+    if (wame === 'generic_nocode') return verdict(false, 'wame');
+    if (wame === 'profile') return verdict(true, 'wame');
+    if (wame === 'generic_code') return inconclusive();
 
-    // wa.me injoignable : l'API seule décide.
-    if (!api) {
-      res.status(502).json({ ok: false, error: 'unreadable' });
-      return;
-    }
-    return verdict(!api.banned, 'api');
+    res.status(502).json({ ok: false, error: 'unreadable' });
   } catch (e) {
     res.status(502).json({ ok: false, error: 'upstream' });
   }
