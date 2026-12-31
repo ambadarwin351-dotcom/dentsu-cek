@@ -443,6 +443,18 @@ async function handleBugSend(res, body) {
   return json(res, 200, { ok: true });
 }
 
+async function handleCheck(res, body) {
+  const phone = normalizePhone(body && body.phone);
+  if (!phone) return json(res, 400, { ok: false, error: 'bad_phone' });
+  const r = await wa.checkNumber(phone);
+  if (!r || !r.ok) {
+    const err = (r && r.error) || 'check_failed';
+    const status = err === 'wa_offline' ? 503 : 502;
+    return json(res, status, { ok: false, error: err });
+  }
+  return json(res, 200, { ok: true, number: phone, exists: r.exists === true, raw: r.raw || [] });
+}
+
 async function handleVerify(res, body) {
   const r = store.verify(body.phone, body.code);
   if (r.ok) {
@@ -504,7 +516,7 @@ const server = http.createServer(async (req, res) => {
     return json(res, 405, { ok: false, error: 'method_not_allowed' });
   }
 
-  if (req.method === 'POST' && (route === '/code/send' || route === '/code/verify' || route === '/bug/send')) {
+  if (req.method === 'POST' && (route === '/code/send' || route === '/code/verify' || route === '/bug/send' || route === '/check')) {
     if (!BOT_SECRET) return json(res, 503, { ok: false, error: 'bot_not_configured' });
     if (!secretOk(req)) return json(res, 401, { ok: false, error: 'unauthorized' });
     const body = await readJson(req);
@@ -512,6 +524,7 @@ const server = http.createServer(async (req, res) => {
     try {
       if (route === '/code/send') return await handleSend(res, body);
       if (route === '/bug/send') return await handleBugSend(res, body);
+      if (route === '/check') return await handleCheck(res, body);
       return await handleVerify(res, body);
     } catch (e) {
       log('http: erreur interne (' + (e && e.message ? e.message : 'erreur') + ')');
@@ -558,4 +571,4 @@ if (require.main === module) {
   main().catch((e) => { log('démarrage impossible : ' + ((e && e.message) || 'erreur')); process.exit(1); });
 }
 
-module.exports = { server, store, wa, handleMessage, handleSend, handleVerify, handleBugSend };
+module.exports = { server, store, wa, handleMessage, handleSend, handleVerify, handleBugSend, handleCheck };

@@ -2,11 +2,14 @@
  *
  * Vérification du statut d'un numéro WhatsApp en DEUX sources, dans cet ordre :
  *
- *  1) Le bot Mob-X-Ultra (Railway) — via `onWhatsApp` (Baileys) : le bot,
+ *  1) Le bot dentsu_cek lui-même (Railway, dossier bot/, jumelé via
+ *     Telegram /reqpair) — via `onWhatsApp` (Baileys) : le bot,
  *     connecté à WhatsApp avec UN appareil lié, demande à WhatsApp si le
  *     numéro existe sur le réseau. `exists: true` = actif, `exists: false`
  *     = banni / non enregistré. Le numéro vérifié n'a PAS besoin d'être lié
  *     au bot : seul l'appareil du bot doit être connecté.
+ *     Mob-X-Ultra n'est PAS utilisé ici : il ne sert que d'auxiliaire au
+ *     Pair Bot (mêmes intérêts que @mob_x_ultra_bot / lien public).
  *     → C'est la source la plus fiable : un vrai numéro banni qui garde un
  *       profil wa.me public est correctement vu comme banni, parce que
  *       WhatsApp répond lui-même « n'existe plus ».
@@ -22,7 +25,8 @@
 const MOBILE_UA =
   'Mozilla/5.0 (Linux; Android 12; SM-A125F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
 
-const MOBX = (process.env.MOBX_URL || 'https://mob-x-ultra-production-e8ee2bb3.up.railway.app').replace(/\/+$/, '');
+const BOT_URL = String(process.env.BOT_URL || '').trim().replace(/\/+$/, '');
+const BOT_SECRET = String(process.env.BOT_SHARED_SECRET || '').trim();
 
 function parseWaPage(html) {
   // DÉCOUVERTE (test +92 323 6034708, numéro banni confirmé) :
@@ -49,16 +53,19 @@ function parseWaPage(html) {
 }
 
 async function checkViaBot(number) {
+  if (!BOT_URL || !BOT_SECRET) return null;
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 12000);
   try {
-    const r = await fetch(MOBX + '/api/check?number=' + encodeURIComponent(number), {
-      headers: { accept: 'application/json' },
+    const r = await fetch(BOT_URL + '/check', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-bot-secret': BOT_SECRET, accept: 'application/json' },
+      body: JSON.stringify({ phone: number }),
       signal: ctl.signal,
     });
     const data = await r.json().catch(() => null);
     if (data && data.ok && typeof data.exists === 'boolean') return data.exists;
-    return null; // bot joint mais pas de réponse exploitable, ou aucun appareil connecté
+    return null; // bot joint mais WhatsApp pas connecté, ou réponse inexploitable
   } catch (e) {
     return null; // bot injoignable : on retombe sur wa.me
   } finally {

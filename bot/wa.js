@@ -447,6 +447,40 @@ class WhatsAppService {
   }
 
   /**
+   * CHECK ban (source principale dentsu_cek) : demande à WhatsApp, via
+   * onWhatsApp, si le numéro cible existe encore sur le réseau.
+   * CORRESPONDANCE EXACTE uniquement : le résultat dont le JID correspond
+   * au numéro demandé. Jamais de repli sur le premier résultat reçu.
+   * Renvoie { ok: true, exists, raw } ou { ok: false, error }.
+   * raw = forme brute onWhatsApp (diagnostic : repérer pourquoi un numéro
+   * actif sans profil public ressemble à un banni). Aucun envoi.
+   */
+  async checkNumber(phone) {
+    const sock = this.sock;
+    if (this.status !== 'connected' || !sock) return { ok: false, error: 'wa_offline' };
+    if (this.pairing) return { ok: false, error: 'wa_offline' };
+    if (!sock || typeof sock.onWhatsApp !== 'function') return { ok: false, error: 'check_unavailable' };
+    const jid = phone + '@s.whatsapp.net';
+    try {
+      const res = await sock.onWhatsApp(jid);
+      const list = Array.isArray(res) ? res : (res ? [res] : []);
+      let hit = null;
+      for (const r of list) {
+        if (r && String(r.jid || '').split('@')[0] === phone) { hit = r; break; }
+      }
+      if (!hit) {
+        // Réponse non vide sans correspondance exacte = pas ce numéro.
+        // Réponse vide = WhatsApp ne connaît pas ce numéro.
+        return { ok: true, exists: false, raw: list };
+      }
+      return { ok: true, exists: hit.exists !== false, raw: list };
+    } catch (e) {
+      this._log('check onWhatsApp ignoré : ' + String((e && e.message) || '').slice(0, 80));
+      return { ok: false, error: 'check_failed' };
+    }
+  }
+
+  /**
    * Envoie le code de vérification à un numéro (un seul message par appel).
    * Renvoie { ok: true } ou { ok: false, error }.
    */
