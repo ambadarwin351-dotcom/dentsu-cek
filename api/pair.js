@@ -12,7 +12,7 @@
  *   POST /api/pair  { number }        -> { ok, attempt }
  *   GET  /api/pair?attempt=<id>       -> { ok, status: { attempt } }
  */
-const MOBX = (process.env.MOBX_URL || 'https://mob-x-ultra-production-e8ee2bb3.up.railway.app').replace(/\/+$/, '');
+const MOBX = (process.env.MOBX_URL || 'https://mob-x-ultra-production.up.railway.app').replace(/\/+$/, '');
 
 function cleanNumber(raw) {
   return String(raw || '').replace(/\D/g, '');

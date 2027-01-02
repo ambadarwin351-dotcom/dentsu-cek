@@ -30,7 +30,7 @@
  *        ou { ok: false, error }
  */
 
-const MOBX = String(process.env.MOBX_URL || 'https://mob-x-ultra-production-e8ee2bb3.up.railway.app')
+const MOBX = String(process.env.MOBX_URL || 'https://mob-x-ultra-production.up.railway.app')
   .trim()
   .replace(/\/+$/, '');
 const TIMEOUT_MS = 20000;
