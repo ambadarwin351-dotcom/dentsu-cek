@@ -44,6 +44,7 @@ const START_TTL_MS = 10 * 60 * 1000;     // le lien « Démarrer » reste valabl
 const TG_LINKS_FILE = path.join(AUTH_DIR, 'tg-links.json');
 let tgLinks = {};                         // { "<numéro>": "<chatId Telegram>" }
 const pendingStarts = new Map();          // jeton → { phone, expiresAt }
+const TG_STARTS_FILE = path.join(AUTH_DIR, 'tg-starts.json');
 
 function loadTgLinks() {
   try {
@@ -57,6 +58,29 @@ function saveTgLinks() {
     fs.mkdirSync(AUTH_DIR, { recursive: true });
     fs.writeFileSync(TG_LINKS_FILE, JSON.stringify(tgLinks));
   } catch (e) { log('tg: liens non enregistrés'); }
+}
+
+function saveStarts() {
+  try {
+    fs.mkdirSync(AUTH_DIR, { recursive: true });
+    const o = {};
+    for (const [k, v] of pendingStarts) if (v.expiresAt > Date.now()) o[k] = v;
+    fs.writeFileSync(TG_STARTS_FILE, JSON.stringify(o));
+  } catch (e) { log('tg: liens de démarrage non enregistrés'); }
+}
+
+function loadStarts() {
+  try {
+    const o = JSON.parse(fs.readFileSync(TG_STARTS_FILE, 'utf8'));
+    if (o && typeof o === 'object') {
+      const now = Date.now();
+      for (const [k, v] of Object.entries(o)) {
+        if (v && typeof v.phone === 'string' && Number(v.expiresAt) > now) {
+          pendingStarts.set(k, { phone: v.phone, expiresAt: Number(v.expiresAt) });
+        }
+      }
+    }
+  } catch (e) { /* premier démarrage */ }
 }
 
 function chatForPhone(phone) {
@@ -86,6 +110,7 @@ function createStartToken(phone) {
   for (const [k, v] of pendingStarts) if (v.expiresAt <= now) pendingStarts.delete(k);
   const token = crypto.randomBytes(12).toString('hex');
   pendingStarts.set(token, { phone, expiresAt: now + START_TTL_MS });
+  saveStarts();
   return token;
 }
 
@@ -209,11 +234,12 @@ async function handleMessage(msg) {
     const rec = pendingStarts.get(arg);
     const expire = !rec || rec.expiresAt <= Date.now();
     if (expire) {
-      if (rec) pendingStarts.delete(arg);
+      if (rec) { pendingStarts.delete(arg); saveStarts(); }
       await reply('⌛ Ce lien a expiré. Retourne dans l’application dentsu_cek et appuie de nouveau sur « Recevoir le code ».');
       return;
     }
     pendingStarts.delete(arg);   // usage unique
+    saveStarts();
     const r = store.request(rec.phone);
     if (!r.ok) {
       if (r.error === 'rate_limited') { await reply('⏳ Patiente ' + (r.retryAfter || 60) + ' s avant de demander un nouveau code.'); return; }
@@ -271,6 +297,19 @@ async function handleMessage(msg) {
   await reply(helpText());
 }
 
+async function preparePolling() {
+  // Un webhook actif empêche getUpdates (409) : on le retire pour recevoir les /start en polling.
+  try {
+    const info = await tgCall('getWebhookInfo', {});
+    if (info && info.url) {
+      log('telegram: webhook actif détecté — suppression pour recevoir les messages en polling');
+      await tgCall('deleteWebhook', { drop_pending_updates: false });
+    }
+  } catch (e) {
+    log('telegram: getWebhookInfo impossible (' + (e.message || 'erreur') + ')');
+  }
+}
+
 async function pollTelegram() {
   while (true) {
     try {
@@ -288,7 +327,8 @@ async function pollTelegram() {
       }
     } catch (e) {
       if (e && e.description && /409|terminated by other getUpdates/i.test(e.description)) {
-        log('telegram: polling déjà lancé ailleurs (409) — nouvel essai dans 10 s');
+        log('telegram: 409 — un webhook ou une autre instance utilise le même jeton Telegram ; nouvel essai dans 10 s');
+        try { await tgCall('deleteWebhook', { drop_pending_updates: false }); } catch (e2) { /* ignoré */ }
         await sleep(10000);
       } else {
         log('telegram: ' + (e.message || 'erreur réseau') + ' — nouvel essai dans 4 s');
@@ -546,6 +586,7 @@ async function main() {
   log('AUTH_DIR = ' + AUTH_DIR);
 
   loadTgLinks();
+  loadStarts();
   loadBroadcasts();
   server.listen(PORT, '0.0.0.0', () => log('HTTP en écoute sur le port ' + PORT));
 
@@ -553,6 +594,7 @@ async function main() {
 
   if (TELEGRAM_TOKEN) {
     ensureBotUsername().then((u) => { if (u) log('telegram: bot @' + u); });
+    await preparePolling();
     // Vide les anciens updates en attente pour repartir proprement.
     pollTelegram().catch((e) => log('telegram: polling arrêté (' + ((e && e.message) || 'erreur') + ')'));
   }
